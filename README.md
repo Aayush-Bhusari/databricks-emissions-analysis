@@ -16,6 +16,8 @@ A Databricks SQL analysis of modeled greenhouse gas emissions from household ele
 | US average per person | 1.77 tons |
 | Biggest emitting county | Maricopa County, AZ (9.8 million tons), ahead of Los Angeles County (#6) with 2.5 times the people |
 
+![Home electricity emissions per person, by state](dashboards/emissions_per_person_by_state.png)
+
 **1. "A few states cause most of it" is mostly a population effect.** The top 10 states produce 50.9% of emissions and hold 48.8% of the people. Ranking by total emissions mainly ranks by size.
 
 **2. Per person, states differ about 7 times over.** Two things drive it, and both matter about equally:
@@ -26,6 +28,8 @@ A Databricks SQL analysis of modeled greenhouse gas emissions from household ele
 | New York | 2.0 MWh | 0.26 | 0.51 |
 
 Missouri homes use about 2.5 times more electricity per person, and each unit of that electricity comes from a grid about 2.8 times more carbon intensive. Multiply the two and you get the 7x gap.
+
+![Electricity use per person against grid emissions rate, by state](dashboards/usage_vs_grid_rate.png)
 
 **3. California is the clearest example.** It has the most people of any state but ranks 7th on emissions, because both its electricity use per person and its grid's emissions rate are among the lowest in the country.
 
@@ -75,6 +79,8 @@ It can be. On its own it suggests a concentration problem. Query 7 puts it next 
 | `7. top_10_vs_population.sql` | Top 10 states' share of emissions compared with their share of population |
 
 ## Dashboard
+
+![County emissions map](dashboards/Emissions%20per%20location.png)
 
 | Panel | Shows |
 |---|---|
