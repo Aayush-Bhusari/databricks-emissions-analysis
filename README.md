@@ -1,6 +1,8 @@
 # US Home Electricity Emissions by County
 
-A Databricks SQL analysis of modeled greenhouse gas emissions from household electricity use in all 3,142 US counties. It maps where the emissions are, rolls counties up to states, and tests a common assumption: that a few states are responsible for most of the problem.
+A Databricks SQL and Tableau analysis of modeled greenhouse gas emissions from household electricity use in all 3,142 US counties. It maps where the emissions are, rolls counties up to states, and tests a common assumption: that a few states are responsible for most of the problem.
+
+**Interactive dashboard:** [US Home Electricity Emissions on Tableau Public](https://public.tableau.com/views/USHomeElectricityEmissions/Emissionsdashboard)
 
 **Short answer:** they aren't. The biggest states emit roughly their share of the population. The real gap is *per person*: a typical resident of Missouri is responsible for about 7 times the home electricity emissions of a typical New Yorker, because of how much electricity homes use and how clean the local power grid is.
 
@@ -67,6 +69,7 @@ It can be. On its own it suggests a concentration problem. Query 7 puts it next 
 1. Upload `data/Emissions_Data_2023.csv` to Databricks as the table `emissions_data`.
 2. Run the queries in `sql_queries/` in the Databricks SQL editor.
 3. Pin the results to a Databricks dashboard (exported in `dashboards/Emissions Dashboard.lvdash.json`).
+4. Run `prep_tableau.py` to make `data/tableau_counties.csv` for the Tableau dashboard.
 
 | Query | What it answers |
 |---|---|
@@ -78,7 +81,23 @@ It can be. On its own it suggests a concentration problem. Query 7 puts it next 
 | `6. state_emissions_per_person.sql` | Emissions per person for every state |
 | `7. top_10_vs_population.sql` | Top 10 states' share of emissions compared with their share of population |
 
-## Dashboard
+## Tableau dashboard
+
+**[Open the interactive dashboard](https://public.tableau.com/views/USHomeElectricityEmissions/Emissionsdashboard)**
+
+| View | Shows |
+|---|---|
+| Where the emissions are | Every county on a map: dot size is total emissions, color is emissions per person |
+| Why some states emit more per person | Each state's home electricity use per person against its grid's emissions rate |
+| Emissions per person by state | All 50 states and DC ranked |
+
+Click a state in any view to highlight it in the others. State figures are computed as total emissions divided by total population (not an average of county figures).
+
+The dashboard reads `data/tableau_counties.csv`, a clean version of the raw file made by `prep_tableau.py`. The script keeps only the home electricity columns, gives them clear names, removes the commas from numbers, and adds three columns calculated from the raw values: emissions per person, electricity per person, and grid emissions rate (emissions divided by electricity). It checks that all 3,142 counties are written and prints the national total (562.5 million tons) and the number of distinct grid rates (28) so the output can be compared with the findings above.
+
+    python prep_tableau.py
+
+## Databricks dashboard
 
 ![County emissions map](dashboards/Emissions%20per%20location.png)
 
@@ -110,6 +129,6 @@ It prints PASS or FAIL for each of 20 claims. All 20 pass.
 
 ## Skills used
 
-Databricks SQL, CTEs and aggregation, per-capita normalization, data cleaning (text to numeric), geospatial mapping, Databricks dashboards, checking results with DuckDB and Python.
+Databricks SQL, CTEs and aggregation, per-capita normalization, data cleaning (text to numeric), geospatial mapping, Databricks dashboards, Tableau (calculated fields, maps, dashboard actions), checking results with DuckDB and Python.
 
 This project started from a guided Databricks SQL tutorial. The queries, dashboard and analysis were built independently, and the findings above were checked against the data.
